@@ -1,12 +1,10 @@
 /**
  * TopHeader.jsx — Manod ERP
- * Updated: added ThemeSwitcher button and Admin User profile click. All original features kept intact.
+ * Standalone Accounting build — theme switcher removed.
  */
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { useTheme } from "../pages/ThemeContext";       // ← NEW
-import ThemeSwitcher from "./ThemeSwitcher";            // ← NEW
 
 /* ─── outside click hook ─────────────────────────────────────────────────── */
 function useOutsideClick(ref, cb) {
@@ -423,8 +421,7 @@ function IBtn({ children, onClick, active, title, badge = 0 }) {
    TOP HEADER  (main export)
 ══════════════════════════════════════════════════════════════════════════ */
 export default function TopHeader({ businessName = "Manodtechnologies" }) {
-  const navigate    = useNavigate();
-  const { theme }   = useTheme();      // ← live theme colours
+  const navigate = useNavigate();
 
   const [profitOpen,  setProfitOpen]  = useState(false);
   const [calcOpen,    setCalcOpen]    = useState(false);
@@ -451,7 +448,7 @@ export default function TopHeader({ businessName = "Manodtechnologies" }) {
   const signOut = () => {
     localStorage.removeItem("manod_token");
     localStorage.removeItem("manod_user");
-    navigate("/login");
+    navigate("/");
   };
 
   const today   = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -480,11 +477,10 @@ export default function TopHeader({ businessName = "Manodtechnologies" }) {
       <div style={{
         position: "fixed", top: 0, left: "260px", right: 0,
         height: "60px", zIndex: 500,
-        background: "var(--manod-topbar)",   /* ← themed gradient via CSS var */
+        background: "linear-gradient(135deg,#052e16,#14532d)",
         display: "flex", alignItems: "center",
         padding: "0 20px", gap: "6px",
         boxShadow: "0 2px 12px rgba(0,0,0,0.3)",
-        transition: "background 0.3s ease",
       }}>
 
         {/* Business name + online dot */}
@@ -504,19 +500,6 @@ export default function TopHeader({ businessName = "Manodtechnologies" }) {
           </svg>
           Today's Profit
         </button>
-
-        {/* POS */}
-        <button onClick={() => navigate("/pos")} style={{ ...tbBtn, border: "none" }}
-          onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.26)")}
-          onMouseLeave={(e) => (e.currentTarget.style.background = "rgba(255,255,255,0.14)")}>
-          <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
-          </svg>
-          POS
-        </button>
-
-        {/* ── 🎨 Theme Switcher ── inserted right after POS */}
-        <ThemeSwitcher />
 
         {/* Quick Create */}
         <div ref={quickRef} style={{ position: "relative" }}>
@@ -577,15 +560,6 @@ export default function TopHeader({ businessName = "Manodtechnologies" }) {
           </button>
           {accountOpen && <AccountDropdown onClose={() => setAccountOpen(false)} onSignOut={signOut} />}
         </div>
-
-        {/* Quick sign-out */}
-        <IBtn title="Sign Out" onClick={signOut}>
-          <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#fca5a5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-            <polyline points="16 17 21 12 16 7"/>
-            <line x1="21" y1="12" x2="9" y2="12"/>
-          </svg>
-        </IBtn>
 
       </div>
 
